@@ -126,9 +126,11 @@
     margin-top:16px;text-shadow:0 2px 4px rgba(120,50,40,.5);letter-spacing:1px}
   .cover-sub{font-family:'Gaegu',cursive;color:#fff2dc;font-size:clamp(14px,4vw,18px);margin-top:4px;opacity:.95}
   .tap{font-family:'Jua',sans-serif;color:#fff;background:rgba(255,255,255,.18);
-    padding:6px 16px;border-radius:20px;font-size:clamp(12px,3.4vw,14px);margin-top:16px;
-    animation:pulse 1.6s ease-in-out infinite}
+    padding:6px 16px;border-radius:20px;font-size:clamp(12px,3.4vw,14px);margin-top:16px;cursor:pointer;
+    animation:pulse 1.6s ease-in-out infinite;transition:transform .25s ease, background .25s ease, box-shadow .25s ease, color .25s ease}
   @keyframes pulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+  .tap:hover{animation-play-state:paused;opacity:1;background:var(--gold);color:#b9564a;
+    transform:scale(1.14) rotate(-2deg);box-shadow:0 0 22px rgba(246,226,168,.9);letter-spacing:.5px}
 
   .book.open .cover{transform:rotateY(-165deg)}
 
