@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마법의 편지책</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night1:#1a1140;
+    --night2:#2b1a5e;
+    --cover1:#3a2170;
+    --cover2:#25164d;
+    --gold:#f4d58d;
+    --gold2:#e0b04a;
+    --paper:#fbf3e2;
+    --paper-line:#e6d3a8;
+    --ink:#4a3b2a;
+    --accent:#7c5cff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Gowun Batang',serif;min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:
+      radial-gradient(circle at 50% 20%, #3b2a6e 0, transparent 55%),
+      radial-gradient(circle at 15% 80%, #2a1a55 0, transparent 50%),
+      linear-gradient(160deg,#150d30,#0c0722 70%);
+    padding:40px 16px;overflow:hidden;position:relative;
+  }
+
+  /* ---- starfield ---- */
+  .sky{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .star{position:absolute;background:#fff;border-radius:50%;animation:tw var(--d,3s) ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.3)}}
+  .shoot{position:absolute;top:12%;left:-10%;width:120px;height:2px;
+    background:linear-gradient(90deg,transparent,#fff);border-radius:2px;opacity:0;
+    animation:shoot 7s ease-in infinite}
+  @keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(18deg)}
+    6%{opacity:1}14%{opacity:0;transform:translate(60vw,26vh) rotate(18deg)}100%{opacity:0}}
+
+  .title{font-family:'Cinzel',serif;color:var(--gold);font-size:22px;letter-spacing:2px;
+    margin-bottom:4px;text-shadow:0 0 14px rgba(244,213,141,.5);z-index:2}
+  .subtitle{color:#c7b8ff;margin-bottom:36px;font-size:15px;z-index:2;letter-spacing:1px}
+
+  /* ---- the book ---- */
+  :root{
+    --bw:clamp(300px, 74vw, 540px);   /* book width  */
+    --bh:calc(var(--bw) * 1.32);       /* book height */
+  }
+  .scene{perspective:2600px;z-index:2}
+  .book{
+    position:relative;width:var(--bw);height:var(--bh);transform-style:preserve-3d;
+    transform:rotateX(6deg);transition:transform 1s ease;
+  }
+  .book.open{transform:rotateX(2deg) translateX(calc(var(--bw) / 2))}
+
+  /* inside page (revealed) */
+  .page{
+    position:absolute;inset:0;border-radius:6px 14px 14px 6px;
+    background:
+      repeating-linear-gradient(transparent,transparent 31px,var(--paper-line) 31px,var(--paper-line) 32px),
+      radial-gradient(circle at 50% 40%, #fffaef, var(--paper));
+    box-shadow:inset 22px 0 30px -18px rgba(120,90,40,.45), 0 20px 50px rgba(0,0,0,.5);
+    padding:clamp(28px,6%,44px) clamp(22px,6%,38px);display:flex;flex-direction:column;
+    border:1px solid #d9c391;
+  }
+  .page:before{content:"✦";position:absolute;top:10px;right:14px;color:var(--gold2);opacity:.5;font-size:14px}
+  .page h3{font-family:'Cinzel',serif;color:#8a5a2b;font-size:clamp(16px,4.5vw,20px);margin-bottom:10px;letter-spacing:1px}
+  .page .body{
+    flex:1;color:var(--ink);font-family:'Gaegu',cursive;font-size:clamp(18px,5vw,23px);line-height:1.7;outline:none;
+  }
+  .page .body:empty:before{content:attr(data-ph);color:#c9b48a}
+  .page .sign{text-align:right;font-family:'Gaegu',cursive;color:#8a5a2b;font-size:clamp(16px,4.5vw,20px);margin-top:8px}
+
+  /* ---- cover (flips open like a book) ---- */
+  .cover{
+    position:absolute;inset:0;border-radius:6px 14px 14px 6px;z-index:5;
+    transform-origin:left center;transform-style:preserve-3d;
+    transition:transform 1.2s cubic-bezier(.3,.7,.25,1);
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255,255,255,.12), transparent 45%),
+      linear-gradient(150deg,var(--cover1),var(--cover2));
+    box-shadow:0 24px 55px rgba(0,0,0,.55);
+    border:1px solid #4a2f8a;
+  }
+  /* spine shading */
+  .cover:after{content:"";position:absolute;left:0;top:0;bottom:0;width:24px;
+    background:linear-gradient(90deg,rgba(0,0,0,.35),transparent);border-radius:6px 0 0 6px}
+  /* ornate gold frame */
+  .frame{position:absolute;inset:16px;border:2px solid var(--gold2);border-radius:4px 10px 10px 4px;
+    box-shadow:inset 0 0 20px rgba(244,213,141,.25)}
+  .frame:before{content:"";position:absolute;inset:6px;border:1px solid rgba(244,213,141,.5);border-radius:3px 8px 8px 3px}
+  .corner{position:absolute;color:var(--gold);font-size:20px;opacity:.9}
+  .corner.tl{top:6px;left:10px}.corner.tr{top:6px;right:10px}
+  .corner.bl{bottom:6px;left:10px}.corner.br{bottom:6px;right:10px}
+
+  .cover-inner{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:30px}
+  .crest{font-size:clamp(72px,20vw,110px);filter:drop-shadow(0 0 18px rgba(244,213,141,.7));
+    animation:breathe 3s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.05)}}
+  .cover-title{font-family:'Cinzel',serif;color:var(--gold);font-size:clamp(22px,6vw,30px);letter-spacing:2px;margin-top:18px;
+    text-shadow:0 0 14px rgba(244,213,141,.6)}
+  .cover-sub{color:#d9c9ff;font-size:14px;margin-top:10px;letter-spacing:3px}
+  .lock{margin-top:20px;font-size:26px;animation:glow 2s ease-in-out infinite}
+  @keyframes glow{0%,100%{filter:drop-shadow(0 0 4px rgba(244,213,141,.4))}
+    50%{filter:drop-shadow(0 0 16px rgba(244,213,141,.9))}}
+  .tap{color:var(--gold);font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;margin-top:14px;
+    opacity:.85;animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+  .book.open .cover{transform:rotateY(-162deg)}
+
+  /* page-back visible when open (parchment) */
+  .cover-back{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;
+    background:linear-gradient(150deg,#efe0c0,#e3cfa0);border-radius:14px 6px 6px 14px}
+
+  /* magic sparkles burst */
+  .spark{position:absolute;left:50%;top:45%;pointer-events:none;font-size:18px;opacity:0;z-index:6}
+  .book.open .spark{animation:burst 1.1s ease-out forwards}
+  .book.open .spark:nth-child(1){animation-delay:.35s}
+  @keyframes burst{
+    0%{opacity:0;transform:translate(0,0) scale(.2)}
+    30%{opacity:1}
+    100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.2) rotate(180deg)}
+  }
+
+  .scene{position:relative}
+  .hint{position:absolute;bottom:-38px;width:100%;text-align:center;color:var(--gold);font-size:14px;
+    letter-spacing:2px;animation:bob 1.5s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+  .book.open ~ .hint{opacity:0}
+
+  .toolbar{margin-top:80px;display:flex;gap:12px;z-index:2}
+  .btn{font-family:'Cinzel',serif;border:1px solid var(--gold2);cursor:pointer;padding:10px 20px;
+    border-radius:30px;background:rgba(244,213,141,.08);color:var(--gold);font-size:13px;letter-spacing:1px;
+    transition:.25s;backdrop-filter:blur(2px)}
+  .btn:hover{background:var(--gold);color:#2b1a5e;transform:translateY(-2px);box-shadow:0 0 18px rgba(244,213,141,.6)}
+
+  /* ---- responsive: phones ---- */
+  @media (max-width:640px){
+    body{padding:24px 10px;justify-content:flex-start;overflow-y:auto}
+    :root{--bw:min(88vw,420px)}
+    /* keep the letter page centred on-screen; let the flipped cover slide off-canvas */
+    .book.open{transform:rotateX(2deg) translateX(0)}
+    .title{font-size:18px;margin-top:6px}
+    .subtitle{margin-bottom:22px}
+    .toolbar{margin-top:48px;flex-wrap:wrap;justify-content:center}
+    .hint{font-size:13px}
+  }
+  @media (max-height:720px) and (min-width:641px){
+    :root{--bw:clamp(280px,44vh,420px)}
+    .toolbar{margin-top:54px}
+  }
+</style>
+</head>
+<body>
+  <div class="sky" id="sky"><div class="shoot"></div></div>
+
+  <div class="title">✦ The Enchanted Letter ✦</div>
+  <div class="subtitle">마 법 의 편 지 책</div>
+
+  <div class="scene">
+    <div class="book" id="book" onclick="if(!this.classList.contains('open'))this.classList.add('open')">
+      <!-- inside page -->
+      <div class="page">
+        <h3>✧ To. 나의 소중한 그대에게 ✧</h3>
+        <div class="body" contenteditable="true" data-ph="여기에 편지 내용을 적어보세요...">별빛이 내려앉은 밤, 이 오래된 책의 마지막 장을 펼치면 너에게 닿기를 바라며 이 글을 남겨. 우리가 함께한 모든 순간이 나에겐 마법이었어. 오늘도 반짝이는 하루 보내길, 진심으로.</div>
+        <div class="sign">From. ______ ✧</div>
+      </div>
+      <!-- magic sparkles -->
+      <span class="spark" style="--x:-90px;--y:-120px">✦</span>
+      <span class="spark" style="--x:100px;--y:-90px">✧</span>
+      <span class="spark" style="--x:-70px;--y:90px">⭐</span>
+      <span class="spark" style="--x:120px;--y:60px">✦</span>
+      <span class="spark" style="--x:0px;--y:-150px">🌟</span>
+      <span class="spark" style="--x:-130px;--y:0px">✧</span>
+      <!-- cover -->
+      <div class="cover">
+        <div class="cover-back"></div>
+        <div class="frame">
+          <span class="corner tl">❧</span><span class="corner tr">❧</span>
+          <span class="corner bl">❧</span><span class="corner br">❧</span>
+        </div>
+        <div class="cover-inner">
+          <div class="crest">🌙</div>
+          <div class="cover-title">GRIMOIRE</div>
+          <div class="cover-sub">of&nbsp;&nbsp;M A G I C</div>
+          <div class="lock">🔮</div>
+          <div class="tap">TAP TO OPEN</div>
+        </div>
+      </div>
+    </div>
+    <div class="hint">✦ 표지를 누르면 마법책이 열려요 ✦</div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" onclick="document.getElementById('book').classList.remove('open')">다시 닫기</button>
+    <button class="btn" onclick="window.print()">인쇄 / 저장</button>
+  </div>
+
+  <script>
+    // generate a soft starfield
+    const sky = document.getElementById('sky');
+    for(let i=0;i<70;i++){
+      const s=document.createElement('div');
+      s.className='star';
+      const size=Math.random()*2+1;
+      s.style.width=s.style.height=size+'px';
+      s.style.left=Math.random()*100+'%';
+      s.style.top=Math.random()*100+'%';
+      s.style.setProperty('--d',(Math.random()*3+2)+'s');
+      s.style.animationDelay=(Math.random()*3)+'s';
+      sky.appendChild(s);
+    }
+  </script>
+</body>
+</html>

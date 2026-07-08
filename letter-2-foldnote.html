@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>시안 2 · 접힌 쪽지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4fbf2;
+    --line:#cdeccb;
+    --accent:#6fbf73;
+    --accent2:#ff9f68;
+    --ink:#4e5d4a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Gaegu',cursive;min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:
+      radial-gradient(circle at 15% 15%, #e7f8e5 0, transparent 45%),
+      radial-gradient(circle at 85% 85%, #fff0e2 0, transparent 45%),
+      #f0faee;
+    padding:40px 16px;overflow-x:hidden;
+  }
+  .title{font-family:'Jua',sans-serif;color:var(--accent);font-size:22px;margin-bottom:6px}
+  .subtitle{color:#9bb598;margin-bottom:34px;font-size:16px}
+
+  .stage{width:320px;perspective:1600px}
+
+  /* Closed note = little folded square */
+  .note{
+    position:relative;width:320px;
+    transition:transform .5s;
+  }
+
+  /* top & bottom fold panels */
+  .panel{
+    background:var(--paper);
+    background-image:
+      linear-gradient(90deg,#ffe0cf 0,#ffe0cf 1px,transparent 1px),
+      repeating-linear-gradient(transparent,transparent 29px,var(--line) 29px,var(--line) 30px);
+    background-position:34px 0,0 0;
+    box-shadow:0 6px 18px rgba(111,191,115,.2);
+    overflow:hidden;transform-origin:center;
+    transition:max-height .6s ease, transform .6s ease, opacity .5s, padding .6s;
+    padding:0 22px;max-height:0;opacity:0;
+  }
+  .panel.mid{
+    padding:22px;max-height:340px;opacity:1;position:relative;z-index:3;
+    border-radius:14px;
+  }
+  .stage.open .panel.top{max-height:70px;opacity:1;padding:18px 22px 0;border-radius:14px 14px 0 0}
+  .stage.open .panel.bot{max-height:70px;opacity:1;padding:0 22px 18px;border-radius:0 0 14px 14px}
+  .stage.open .panel.mid{border-radius:0}
+
+  .top{border-radius:14px 14px 0 0}
+  .bot{border-radius:0 0 14px 14px}
+
+  .fold-btn{
+    position:relative;width:320px;text-align:center;cursor:pointer;
+    background:linear-gradient(var(--accent),#5aa85e);color:#fff;
+    font-family:'Jua',sans-serif;font-size:17px;padding:16px;border-radius:14px;
+    box-shadow:0 8px 20px rgba(111,191,115,.35);transition:.3s;
+    z-index:5;
+  }
+  .fold-btn:hover{transform:translateY(-2px)}
+  .fold-btn .clip{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:26px}
+  .stage.open .fold-btn{display:none}
+
+  h3{font-family:'Jua',sans-serif;color:var(--accent);font-size:17px}
+  .body{min-height:150px;color:var(--ink);font-size:18px;line-height:30px;outline:none}
+  .body:empty:before{content:attr(data-ph);color:#bcd6ba}
+  .sign{text-align:right;color:var(--accent2);margin-top:6px}
+  .to{color:var(--accent2)}
+
+  .doodle{position:fixed;font-size:24px;opacity:.55;animation:sway 6s ease-in-out infinite;pointer-events:none}
+  @keyframes sway{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-18px) rotate(6deg)}}
+
+  .toolbar{margin-top:36px;display:flex;gap:10px}
+  .btn{font-family:'Jua',sans-serif;border:none;cursor:pointer;padding:10px 18px;border-radius:30px;
+    background:#fff;color:var(--accent);box-shadow:0 4px 12px rgba(111,191,115,.2);font-size:15px;transition:.2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:var(--accent);color:#fff}
+</style>
+</head>
+<body>
+  <span class="doodle" style="left:9%;top:20%">🍃</span>
+  <span class="doodle" style="left:87%;top:24%;animation-delay:1s">🐥</span>
+  <span class="doodle" style="left:12%;top:76%;animation-delay:2s">🌿</span>
+  <span class="doodle" style="left:84%;top:72%;animation-delay:.6s">📝</span>
+
+  <div class="title">시안 2 · 사각사각 접힌 쪽지</div>
+  <div class="subtitle">접힌 쪽지를 누르면 위아래로 펼쳐져요</div>
+
+  <div class="stage" id="stage">
+    <div class="note">
+      <div class="fold-btn" onclick="document.getElementById('stage').classList.add('open')">
+        <span class="clip">📎</span>
+        쪽지 펼치기 ✂️
+      </div>
+      <div class="panel top"><h3>To. 나의 친구에게 🐥</h3></div>
+      <div class="panel mid">
+        <div class="body" contenteditable="true" data-ph="여기에 쪽지 내용을 적어보세요...">보고 싶었어! 요즘 어떻게 지내? 우리 곧 만나서 맛있는 거 먹자. 너랑 있으면 늘 웃게 돼 :)</div>
+      </div>
+      <div class="panel bot"><div class="sign">From. ______ 💚</div></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" onclick="document.getElementById('stage').classList.remove('open')">다시 접기</button>
+    <button class="btn primary" onclick="window.print()">인쇄 / 저장</button>
+  </div>
+</body>
+</html>
